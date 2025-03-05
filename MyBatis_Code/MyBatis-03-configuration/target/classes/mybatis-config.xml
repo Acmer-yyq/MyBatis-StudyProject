@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+
+<!--    java.util.Properties类。是一个Map集合，key和value都是string-->
+<!--    在properties标签中可以配置很多属性-->
+<!--    <properties>-->
+<!--        <property name="jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>-->
+<!--        <property name="jdbc.url" value="jdbc:mysql://localhost:3306/mydb"/>-->
+<!--        <property name="jdbc.username" value="root"/>-->
+<!--        <property name="jdbc.password" value="admin"/>-->
+<!--    </properties>-->
+
+<!--    从根路径加载资源-->
+    <properties resource="jdbc.properties"></properties>
+<!--    从绝对路径加载资源-->
+<!--    <properties url="jdbc.properties"></properties>-->
+
+    <environments default="a">
+        <environment id="a">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="${jdbc.driver}"/>
+                <property name="url" value="${jdbc.url}"/>
+                <property name="username" value="${jdbc.username}"/>
+                <property name="password" value="${jdbc.password}"/>
+<!--                连接池当中最多的正在使用的连接对象的数量上限-->
+                <property name="poolMaximumActiveConnections" value="10"/>
+<!--                每隔两秒打印日志，并且尝试获取连接对象-->
+                <property name="poolTimeToWait" value="2000"/>
+<!--                强行让某个连接空闲，超时时间的设置-->
+                <property name="poolMaximumCheckoutTime" value="10000"/>
+<!--                最多空闲数量-->
+                <property name="poolMaximumIdleConnections" value="5"/>
+            </dataSource>
+        </environment>
+
+        <environment id="b">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="com.mysql.cj.jdbc.Driver"/>
+                <property name="url" value="jdbc:mysql://localhost:3306/jxgl"/>
+                <property name="username" value="root"/>
+                <property name="password" value="admin"/>
+            </dataSource>
+        </environment>
+    </environments>
+    <mappers>
+        <mapper resource="CarMapper.xml"/>
+    </mappers>
+</configuration>

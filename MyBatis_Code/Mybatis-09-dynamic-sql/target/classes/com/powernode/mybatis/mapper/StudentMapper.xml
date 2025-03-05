@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.powernode.mybatis.mapper.StudentMapper">
+
+    <insert id="insertBatch">
+        insert into t_student values
+        <foreach collection="students" item="student" separator=",">
+            (null, #{student.name}, #{student.age}, #{student.height}, #{student.birth}, #{student.sex})
+        </foreach>
+    </insert>
+
+    <delete id="deleteByIds">
+        delete from t_student where id in
+            <foreach collection="ids" item="id" separator="," open="(" close=")">
+                #{id}
+            </foreach>
+    </delete>
+
+    <select id="selectByChoose" resultType="Student">
+        select * from t_student
+        <where>
+            <choose>
+                <when test="name != null and name != ''">
+                    name like "%"#{name}"%"
+                </when>
+                <otherwise>age = #{age}</otherwise>
+            </choose>
+        </where>
+    </select>
+
+    <update id="updateBySet">
+        update t_student
+        <set>
+            <if test="name != null and name != ''">
+                name = #{name}
+            </if>
+            <if test="age != null and age != ''">
+                age = #{age}
+            </if>
+            <if test="sex != null and sex != ''">
+                sex = #{sex}
+            </if>
+            <if test="height != null and height != ''">
+                height = #{height}
+            </if>
+            <if test="birth != null and birth != ''">
+                birth = #{birth}
+            </if>
+        </set>
+        where
+            id = #{id}
+    </update>
+
+    <update id="updateId">
+        update t_student set
+            name = #{name},
+            age = #{age},
+            height = #{height},
+            birth = #{birth},
+            sex = #{sex}
+        where
+            id = #{id}
+    </update>
+
+    <select id="selectByMultipleConditionWithTrim" resultType="Student">
+        select * from t_student
+        <trim prefix="where" suffixOverrides="and|or">
+            <if test="name != null and name != ''">
+                name like "%"#{name}"%" and
+            </if>
+            <if test="age != null and age != ''">
+                age > #{age}
+            </if>
+        </trim>
+    </select>
+
+    <select id="selectByMultipleConditionWithWhere" resultType="Student">
+        select * from t_student
+        <where>
+            <if test="name != null and name != ''">
+                name like "%"#{name}"%"
+            </if>
+            <if test="age != null and age != ''">
+                and age > #{age}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectByMultipleCondition" resultType="Student">
+        select * from t_student where
+        <if test="name != null and name != ''">
+            name like "%"#{name}"%"
+        </if>
+        <if test="age != null and age != ''">
+            and age > #{age}
+        </if>
+    </select>
+</mapper>

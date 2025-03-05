@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="FrameworkDetectionExcludesConfiguration">
+    <file type="web" url="file://$PROJECT_DIR$/Mybatis-04-web" />
+  </component>
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/MyBatis-01-introduction/pom.xml" />
+        <option value="$PROJECT_DIR$/junit-test/pom.xml" />
+        <option value="$PROJECT_DIR$/MyBatis-02-crud/pom.xml" />
+        <option value="$PROJECT_DIR$/MyBatis-03-configuration/pom.xml" />
+        <option value="$PROJECT_DIR$/Mybatis-04-web/pom.xml" />
+        <option value="$PROJECT_DIR$/javassist-test/pom.xml" />
+        <option value="$PROJECT_DIR$/MyBatis-05-crud2/pom.xml" />
+        <option value="$PROJECT_DIR$/MyBatis-06-antic/pom.xml" />
+        <option value="$PROJECT_DIR$/Mybatis-07-param/pom.xml" />
+        <option value="$PROJECT_DIR$/MyBatis-08-select/pom.xml" />
+        <option value="$PROJECT_DIR$/Mybatis-09-dynamic-sql/pom.xml" />
+        <option value="$PROJECT_DIR$/MyBatis-10-advanced-mapping/pom.xml" />
+        <option value="$PROJECT_DIR$/MyBatis-11-cache/pom.xml" />
+        <option value="$PROJECT_DIR$/MyBatis-12-generator1/pom.xml" />
+        <option value="$PROJECT_DIR$/MyBatis-13-generator2/pom.xml" />
+        <option value="$PROJECT_DIR$/MyBatis-14-page/pom.xml" />
+        <option value="$PROJECT_DIR$/MyBatis-15-annotation/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" project-jdk-name="17" project-jdk-type="JavaSDK" />
+</project>
